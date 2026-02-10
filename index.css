@@ -1,0 +1,53 @@
+body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    max-width: 500px;
+}
+
+.card {
+    background-color: #2d2d2d;
+    border: 1px solid #404040;
+}
+
+.form-control, .form-control:focus {
+    background-color: #3a3a3a;
+    border-color: #505050;
+    color: #e0e0e0;
+}
+
+.form-control::placeholder {
+    color: #888;
+}
+
+.btn-success {
+    background-color: #198754;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+}
+
+.btn:disabled {
+    background-color: #505050;
+    color: #888;
+}
+
+.text-muted {
+    color: #999 !important;
+}
+
+.card h2 {
+    color: #00936a;
+}
+
+.card label.form-label {
+    color: #00936a;
+}
