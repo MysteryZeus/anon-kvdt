@@ -5,10 +5,16 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 2rem 0;
 }
 
 .container {
+    max-width: 1000px;
+}
+
+.container > .card:first-child {
     max-width: 500px;
+    margin: 0 auto;
 }
 
 .card {
@@ -49,5 +55,110 @@ body {
 }
 
 .card label.form-label {
+    color: #00936a;
+}
+
+/* ---------- Statistik ---------- */
+
+#statsCard h3,
+.stat-section h5 {
+    color: #00936a;
+}
+
+.stat-section {
+    margin-top: 1.5rem;
+}
+
+.stat-section h5 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    border-bottom: 1px solid #404040;
+    padding-bottom: .35rem;
+}
+
+.table-dark {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #404040;
+}
+
+.kv th {
+    width: 35%;
+    font-weight: 500;
+    color: #bbb;
+}
+
+.num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: .75rem;
+}
+
+.tile {
+    background-color: #363636;
+    border: 1px solid #404040;
+    border-radius: .5rem;
+    padding: .75rem;
+    text-align: center;
+}
+
+.tile-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    font-variant-numeric: tabular-nums;
+}
+
+.tile-label {
+    font-size: .8rem;
+    color: #999;
+}
+
+.dist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1.25rem;
+}
+
+.dist h6 {
+    font-size: .85rem;
+    color: #bbb;
+    margin-bottom: .25rem;
+}
+
+.dist td.label {
+    width: 50%;
+    font-size: .85rem;
+}
+
+.dist td.bar-cell {
+    width: 30%;
+    vertical-align: middle;
+}
+
+.bar {
+    height: .6rem;
+    min-width: 2px;
+    border-radius: 2px;
+    background-color: #00936a;
+}
+
+.checks {
+    list-style: none;
+    padding: 0;
+    columns: 2;
+    font-size: .9rem;
+}
+
+.checks .ok { color: #4cc38a; }
+.checks .fail { color: #f0a050; }
+
+details summary {
+    cursor: pointer;
     color: #00936a;
 }
