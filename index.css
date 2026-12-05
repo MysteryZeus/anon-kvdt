@@ -158,6 +158,29 @@ body {
 .checks .ok { color: #4cc38a; }
 .checks .fail { color: #f0a050; }
 
+#rulesCard h3 {
+    color: #00936a;
+}
+
+.rule-group {
+    border-bottom: 1px solid #404040;
+    padding: .5rem 0;
+}
+
+.rule-group summary {
+    color: #e0e0e0;
+}
+
+.rule-text {
+    margin-top: .5rem;
+    padding: .5rem .75rem;
+    background-color: #363636;
+    border-left: 3px solid #00936a;
+    font-size: .85rem;
+    color: #d0d0d0;
+    white-space: normal;
+}
+
 details summary {
     cursor: pointer;
     color: #00936a;
