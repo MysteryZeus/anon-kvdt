@@ -49,6 +49,8 @@ processBtn.addEventListener('click', () => {
 
 const statsCard = document.getElementById('statsCard');
 const statsContent = document.getElementById('statsContent');
+const rulesCard = document.getElementById('rulesCard');
+const rulesContent = document.getElementById('rulesContent');
 
 function showStats(text, name, size) {
     try {
@@ -58,11 +60,21 @@ function showStats(text, name, size) {
         statsContent.innerHTML = '<p class="text-warning mb-0">Die Datei konnte nicht als KVDT-Datei ausgewertet werden.</p>';
     }
     statsCard.hidden = false;
+
+    try {
+        rulesContent.innerHTML = renderValidation(validateKvdt(text));
+    } catch (err) {
+        console.error(err);
+        rulesContent.innerHTML = '<p class="text-warning mb-0">Die Regelprüfung konnte nicht durchgeführt werden.</p>';
+    }
+    rulesCard.hidden = false;
 }
 
 function hideStats() {
     statsCard.hidden = true;
     statsContent.innerHTML = '';
+    rulesCard.hidden = true;
+    rulesContent.innerHTML = '';
 }
 
 downloadBtn.addEventListener('click', () => {
