@@ -38,7 +38,8 @@ if (args.includes('--json')) {
     console.log(JSON.stringify({ findings, coverage: { ...result.coverage, violated: [...result.coverage.violated] } }, null, 1));
 } else {
     for (const f of findings) {
-        console.log(`${f.status} ${String(f.rule).padEnd(11)} Z.${String(f.line ?? '-').padEnd(6)} ${String(f.fk ?? '').padEnd(4)} ${f.message}`);
+        console.log(`${f.status} ${String(f.rule).padEnd(11)} Z.${String(f.line ?? '-').padEnd(6)} ${String(f.fk ?? '').padEnd(4)} ${f.message}`
+            + (f.raw !== undefined ? `\n${' '.repeat(26)}> ${f.raw}` : ''));
     }
     const c = result.coverage;
     console.log(`\n${findings.length} Meldungen | Regeln: ${c.implemented.length}/${c.total} implementiert, ` +

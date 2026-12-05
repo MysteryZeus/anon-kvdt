@@ -135,6 +135,10 @@ function validateKvdt(text) {
     const coverage = checkRuleTables(file, spec, add);
 
     const deduped = dedupeFindings(findings);
+    // Zeile der Datei zur Meldung mitgeben
+    for (const f of deduped) {
+        if (f.line && f.line <= file.lines.length) f.raw = file.lines[f.line - 1];
+    }
     deduped.sort((a, b) => (a.line || 0) - (b.line || 0));
     return { findings: deduped, coverage, records: file.records.length, fields: file.fields.length };
 }
@@ -419,7 +423,7 @@ function renderValidation(result) {
     const LIMIT = 50;
     const groupHtml = sorted.map(g => {
         const rows = g.items.slice(0, LIMIT).map(f =>
-            `<tr><td class="num">${f.line ? num(f.line) : '–'}</td><td class="num">${esc(f.fk || '')}</td><td>${esc(f.message)}</td></tr>`).join('');
+            `<tr><td class="num">${f.line ? num(f.line) : '–'}</td><td class="num">${esc(f.fk || '')}</td><td>${esc(f.message)}${f.raw !== undefined ? `<code class="raw-line">${esc(f.raw)}</code>` : ''}</td></tr>`).join('');
         return `
             <details class="rule-group">
                 <summary>

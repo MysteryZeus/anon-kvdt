@@ -181,6 +181,14 @@ body {
     white-space: normal;
 }
 
+.raw-line {
+    display: block;
+    margin-top: .15rem;
+    color: #9fd8c3;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
 details summary {
     cursor: pointer;
     color: #00936a;
